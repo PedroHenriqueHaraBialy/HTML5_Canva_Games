@@ -86,7 +86,10 @@ function executarJogo() {
     }
   } else {
     fill(255, 50, 50); 
-    score = 0; 
+    // AJUSTE AQUI: Só reseta o score se o tempo ainda não acabou
+    if (tempoRestante > 0) {
+      score = 0; 
+    }
     lastCheckTime = millis();
   }
 
@@ -95,7 +98,7 @@ function executarJogo() {
   noStroke();
   ellipse(targetX, targetY, targetSize);
 
-  // INTERFACE JOGO
+  // INTERFACE JOGO (Mantém o resto igual...)
   fill(255);
   textAlign(RIGHT, TOP);
   textSize(22);
@@ -105,7 +108,6 @@ function executarJogo() {
   textAlign(LEFT, TOP);
   text("TIME: " + tempoRestante + "s", 20, 20);
 }
-
 function verificarTempo() {
   let segundosPassados = int((millis() - tempoInicial) / 1000);
   tempoRestante = 30 - segundosPassados;
@@ -117,15 +119,27 @@ function verificarTempo() {
 
 function desenharGameOver() {
   textAlign(CENTER, CENTER);
+  
+  // Título de fim de jogo
   fill(255, 50, 50);
   textSize(50);
-  text("TEMPO ESGOTADO!", width / 2, height / 2 - 50);
+  text("TEMPO ESGOTADO!", width / 2, height / 2 - 80);
+  
+  // Mostra a melhor pontuação (Recorde)
+  fill(255, 200, 0); // Cor dourada para o recorde
+  textSize(30);
+  text("MELHOR PONTUAÇÃO: " + highScore, width / 2, height / 2 - 10);
+  
+  // Mostra quanto você fez nesta última tentativa
   fill(255);
-  textSize(25);
-  text("Score Final: " + score, width / 2, height / 2 + 10);
-  text("Clique para voltar ao menu", width / 2, height / 2 + 50);
+  textSize(20);
+  text("Pontuação da rodada: " + score, width / 2, height / 2 + 40);
+  
+  // Instrução para reiniciar
+  fill(200);
+  textSize(16);
+  text("Clique em qualquer lugar para voltar ao menu", width / 2, height / 2 + 90);
 }
-
 function mousePressed() {
   if (estado === 0) {
     // Verificação simplificada dos botões (X fixo, Y muda)
